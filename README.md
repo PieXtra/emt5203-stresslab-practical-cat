@@ -193,11 +193,11 @@ The suite tests the four hand-solved cases and, separately, stress invariants, a
 
 Live Railway deployment: **https://stresslab-web-production.up.railway.app/**
 
-The project was deployed as a Railway Function serving these same static source files. The site processes calculations entirely in the browser; no credentials or personal information are required. The public GitHub repository URL should be added upon creating the assignment submission repository.
+The project was deployed as a Railway Function serving these same static source files. The site processes calculations entirely in the browser; no credentials or personal information are required. Public repository: **https://github.com/PieXtra/emt5203-stresslab-practical-cat**.
 
 ## GitHub Pages deployment
 
-1. Create a **public** GitHub repository and upload all files (preserving `tests/`). No credentials or student identifiers are in this package.
+1. The source code is already published at **https://github.com/PieXtra/emt5203-stresslab-practical-cat** (including `tests/`). No credentials or student identifiers are in this package.
 2. In repository **Settings → Pages**, select **Deploy from a branch**, branch **main**, folder **/(root)** and save.
 3. Once GitHub Pages finishes, use the published URL for the practical CAT submission, together with the public GitHub repo URL.
 
