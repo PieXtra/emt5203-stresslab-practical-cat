@@ -49,6 +49,8 @@ function plotMohr(v){
  }
  s+=`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#aec1d8"/>`;
  s+=svgText(65,342,'C = '+fmt(v.average,2)+' MPa   ·   R = '+fmt(v.radius,2)+' MPa','fill="#8ea5c0" font-size="11"');
+ const arcLabel = v.theta === 0 ? '0°' : fmt(Math.abs(2*v.theta),1)+'° '+(v.theta>0?'CW':'CCW');
+ s+=svgText(512,36,'2θ = '+arcLabel,'fill="#ffcf9d" font-size="11" text-anchor="end"');
  $('mohr').innerHTML=s;
 }
 function plotElement(v){
@@ -93,7 +95,7 @@ function updateStress(){
   const r=stressAnalysis(num('sx'),num('sy'),num('txy'),num('theta'));
   error.hidden=true;currentStress=r;
   set('val-s1',r.s1);set('val-s2',r.s2);set('val-tmax',r.tauMax);
-  set('val-angle',r.principalAngle);set('val-angle-2',r.secondaryAngle);$('val-angle-unit').textContent=r.principalAngle===null?'':'°';set('val-stheta',r.sigmaTheta);set('val-tautheta',r.tauTheta);set('val-perp',r.sigmaPerpendicular);
+  set('val-angle',r.principalAngle);$('val-angle-2').textContent=r.secondaryAngle===null?'Any angle':fmt(r.secondaryAngle,2)+'°';$('val-angle-unit').textContent=r.principalAngle===null?'':'°';set('val-stheta',r.sigmaTheta);set('val-tautheta',r.tauTheta);set('val-perp',r.sigmaPerpendicular);
   $('selected-theta').textContent=fmt(r.theta,1)+'°';
   const slider=$('theta-slider');slider.value=Math.max(-90,Math.min(90,r.theta));
   plotMohr(r);plotElement(r);
@@ -126,7 +128,7 @@ function updateRosette(){
   const r=rosetteAnalysis(selectedRosette,num('ea'),num('eb'),num('ec'),num('E'),num('nu'));
   error.hidden=true;currentRosette=r;
   for(const [id,key] of [['r-ex','ex'],['r-ey','ey'],['r-gxy','gxy'],['r-angle','principalAngle'],['r-eps1','eps1'],['r-eps2','eps2'],['r-s1','s1'],['r-s2','s2'],['r-sx','sx'],['r-sy','sy'],['r-txy','txy']])set(id,r[key]);
-  set('r-angle-2',r.principalAngle===null?null:r.principalAngle+90);$('r-angle-unit').textContent=r.principalAngle===null?'':'°';
+  $('r-angle-2').textContent=r.principalAngle===null?'Any angle':fmt(r.principalAngle+90,2)+'°';$('r-angle-unit').textContent=r.principalAngle===null?'':'°';
   drawRosette(r);
  }catch(e){error.textContent=e.message;error.hidden=false;currentRosette=null;}
 }
