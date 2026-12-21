@@ -1,6 +1,6 @@
 # StressLab — EMT 5203 Practical CAT (2026/2027)
 
-An interactive, mobile-friendly, client-side web application for **two-dimensional stress analysis** and **rectangular/delta strain rosette analysis**. Built to meet the requirements of the 30-mark EMT 5203 Practical Exercise.
+A browser-based application for two-dimensional plane-stress analysis and rectangular/delta strain-rosette calculations. It includes interactive stress diagrams and four reference cases for verifying the numerical results.
 
 ## Quick start
 
@@ -12,7 +12,7 @@ python3 -m http.server 8080
 
 Open http://localhost:8080/ and change the fields. Alternatively, `npm run serve` runs the same local server. Requires a modern browser.
 
-## Features against rubric
+## Functional scope
 
 | Requirement | Implementation |
 |---|---|
@@ -189,20 +189,13 @@ npm test
 
 The suite tests the four hand-solved cases and, separately, stress invariants, an isotropic/undefined principal angle, coincident strain/stress principal axes, reconstruction of delta-gauge readings, and invalid-input rejection.
 
-## Working application
+## Submission links
 
-Live Railway deployment: **https://stresslab-web-production.up.railway.app/**
+- **Public GitHub repository:** https://github.com/PieXtra/emt5203-stresslab-practical-cat
+- **Working web application:** https://stresslab-web-production.up.railway.app/
 
-The project was deployed as a Railway Function serving these same static source files. The site processes calculations entirely in the browser; no credentials or personal information are required. Public repository: **https://github.com/PieXtra/emt5203-stresslab-practical-cat**.
+The site is deployed on Railway and requires no login. It runs all stress and strain calculations in the browser. The GitHub repository contains the source, equations, modelling assumptions, sign conventions, reference calculations and automated tests.
 
-## GitHub Pages deployment
+## Privacy and deployment
 
-1. The source code is already published at **https://github.com/PieXtra/emt5203-stresslab-practical-cat** (including `tests/`). No credentials or student identifiers are in this package.
-2. In repository **Settings → Pages**, select **Deploy from a branch**, branch **main**, folder **/(root)** and save.
-3. Once GitHub Pages finishes, use the published URL for the practical CAT submission, together with the public GitHub repo URL.
-
-You can also deploy unchanged to any static host. No environment variables, external APIs, or build pipeline are required.
-
-## Privacy
-
-No credentials, keys, personal registration numbers, analytics scripts, external requests, or personal information are used. The site processes all inputs locally in the visitor's browser.
+No login, registration number, credentials, analytics scripts or server-side data storage are required. No user inputs are sent to a backend for calculation. The plain HTML, CSS and JavaScript files can also be hosted through GitHub Pages; the live link above is the Railway deployment.
