@@ -62,17 +62,20 @@ function plotElement(v){
  s+=svgText(404,169,'x','fill="#728dab" font-size="12"')+svgText(250,25,'y','fill="#728dab" font-size="12"');
  s+=`<g transform="translate(240 174) rotate(${-theta})">`;
  s+=`<rect x="-68" y="-68" width="136" height="136" rx="5" fill="#142f43" stroke="#60c9d8" stroke-width="2"/>`;
- // Normal stress, positive tensile outward
+ // Only draw arrows for nonzero stress components: an unloaded face must not look loaded.
+ // Normal stress is tensile when positive (arrows outward), compressive otherwise.
  for(const sign of [-1,1]){
-  s+=stressArrow(sign*(nx>0?83:122),0,sign*(nx>0?122:83),0,'#38d6e7');
-  s+=stressArrow(0,sign*(ny>0?83:122),0,sign*(ny>0?122:83),'#38d6e7');
+  if(Math.abs(sx)>1e-10)s+=stressArrow(sign*(nx>0?83:122),0,sign*(nx>0?122:83),0,'#38d6e7');
+  if(Math.abs(sy)>1e-10)s+=stressArrow(0,sign*(ny>0?83:122),0,sign*(ny>0?122:83),'#38d6e7');
  }
- // Shear stress, normal on +x' face along +y'; opposite on -x'.
- s+=stressArrow(80,nt>0?30:-30,80,nt>0?-30:30,'#ffbd67');
- s+=stressArrow(-80,nt>0?-30:30,-80,nt>0?30:-30,'#ffbd67');
- // +y' plane has shear in +x' direction.
- s+=stressArrow(nt>0?-30:30,-80,nt>0?30:-30,-80,'#ffbd67');
- s+=stressArrow(nt>0?30:-30,80,nt>0?-30:30,80,'#ffbd67');
+ if(Math.abs(t)>1e-10){
+  // Shear on +x' face acts along +y' when positive; opposite on -x' face.
+  s+=stressArrow(80,nt>0?30:-30,80,nt>0?-30:30,'#ffbd67');
+  s+=stressArrow(-80,nt>0?-30:30,-80,nt>0?30:-30,'#ffbd67');
+  // Complementary shear on +y' face acts along +x' when positive.
+  s+=stressArrow(nt>0?-30:30,-80,nt>0?30:-30,-80,'#ffbd67');
+  s+=stressArrow(nt>0?30:-30,80,nt>0?-30:30,80,'#ffbd67');
+ }
  s+=`<circle cx="0" cy="0" r="2.5" fill="#dfecfa"/>`;
  s+=line(0,0,105,0,'#c4d6e6',1.1,'stroke-dasharray="3 3"');
  s+=svgText(107,6,'+x′','fill="#d6e7f4" font-size="13"');
@@ -81,6 +84,7 @@ function plotElement(v){
  s+=`</g>`;
  s+=svgText(18,322,'θ = '+fmt(v.theta,1)+'°','fill="#f1c488" font-size="13" font-weight="700"');
  s+=svgText(462,322, 'σx′ = '+fmt(sx,1)+' MPa','fill="#38d6e7" font-size="12" text-anchor="end"');
+ s+=svgText(462,341,'τx′y′ = '+fmt(t,1)+' MPa','fill="#ffbd67" font-size="12" text-anchor="end"');
  $('element').innerHTML=s;
 }
 function updateStress(){
