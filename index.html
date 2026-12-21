@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="Interactive two-dimensional stress and strain rosette analysis for EMT 5203 with Mohr's circle, rotated stress elements, and independently validated calculations.">
+  <title>StressLab | EMT 5203 Practical CAT</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#stress" aria-label="StressLab home">
+        <span class="brand-symbol" aria-hidden="true">σ</span><span><strong>STRESS<span class="brand-accent">LAB</span></strong><small>EMT 5203 / EXPERIMENTAL STRESS ANALYSIS</small></span>
+      </a>
+      <span class="header-tag">DEKUT <span class="header-dot">●</span> 2026/27</span>
+    </div>
+  </header>
+
+  <main class="shell main-shell">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span class="live-dot"></span> INTERACTIVE ENGINEERING WORKSPACE</div>
+        <h1>Understand stress.<br><span>Visualize strain.</span></h1>
+        <p>Explore 2D stress transformations, Mohr's circle, and strain rosettes with live calculations, clear sign conventions, and reproducible validation.</p>
+      </div>
+      <div class="hero-emblem" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><span>σ<span class="emblem-sub">xy</span></span></div>
+    </div>
+
+    <nav class="tabs" aria-label="Analysis modes">
+      <button class="tab active" type="button" data-view="stress" aria-selected="true"><span class="tab-index">01</span> 2D Stress Analysis</button>
+      <button class="tab" type="button" data-view="rosette" aria-selected="false"><span class="tab-index">02</span> Strain Rosettes</button>
+      <button class="tab" type="button" data-view="validation" aria-selected="false"><span class="tab-index">03</span> Validation</button>
+    </nav>
+
+    <section class="workspace" id="stress-view" aria-labelledby="stress-heading">
+      <div class="section-heading"><div><div class="eyebrow subdued">STRESS TRANSFORMATION</div><h2 id="stress-heading">Two-dimensional stress</h2></div><span class="small-pill">Units: MPa · Degrees</span></div>
+      <div class="workspace-grid">
+        <aside class="panel input-panel">
+          <div class="panel-header"><h3>Input parameters</h3><span class="panel-step">01 / CONFIGURE</span></div>
+          <p class="panel-description">Enter the stresses acting on a small plane-stress element. Positive normal stress is tensile.</p>
+          <div class="form-fields">
+            <label class="field"><span>Normal stress σ<sub>x</sub> <em>MPa</em></span><input id="sx" type="number" value="80" step="any" inputmode="decimal"></label>
+            <label class="field"><span>Normal stress σ<sub>y</sub> <em>MPa</em></span><input id="sy" type="number" value="20" step="any" inputmode="decimal"></label>
+            <label class="field"><span>Shear stress τ<sub>xy</sub> <em>MPa</em></span><input id="txy" type="number" value="30" step="any" inputmode="decimal"></label>
+            <label class="field"><span>Plane angle θ <em>degrees</em></span><input id="theta" type="number" value="30" step="any" inputmode="decimal"></label>
+            <input id="theta-slider" type="range" min="-90" max="90" step="0.5" value="30" aria-label="Adjust plane angle"><div class="range-labels"><span>−90°</span><span>0°</span><span>+90°</span></div>
+          </div>
+          <div class="preset-label">EXAMPLE LOAD CASES</div>
+          <div class="preset-row"><button class="chip selected" type="button" data-stress-preset="mixed">Mixed</button><button class="chip" type="button" data-stress-preset="uniaxial">Uniaxial</button><button class="chip" type="button" data-stress-preset="shear">Pure shear</button><button class="chip" type="button" data-stress-preset="biaxial">Biaxial</button></div>
+          <p class="field-error" id="stress-error" role="alert" hidden></p>
+          <div class="aside-note"><span class="note-icon">i</span><span>θ is measured counterclockwise from +x to the normal of the selected x′ plane. See the sign convention below.</span></div>
+        </aside>
+
+        <div class="results-column">
+          <div class="panel results-panel">
+            <div class="panel-header"><h3>Principal results</h3><span class="panel-step"><span class="live-dot"></span> LIVE</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">MAJOR PRINCIPAL STRESS</span><div class="metric-value"><strong id="val-s1">—</strong><span>MPa</span></div><span class="metric-symbol cyan">σ₁</span></div>
+              <div class="metric"><span class="metric-label">MINOR PRINCIPAL STRESS</span><div class="metric-value"><strong id="val-s2">—</strong><span>MPa</span></div><span class="metric-symbol purple">σ₂</span></div>
+              <div class="metric"><span class="metric-label">MAX. IN-PLANE SHEAR</span><div class="metric-value"><strong id="val-tmax">—</strong><span>MPa</span></div><span class="metric-symbol amber">τₘₐₓ</span></div>
+              <div class="metric"><span class="metric-label">MAJOR PRINCIPAL DIRECTION</span><div class="metric-value"><strong id="val-angle">—</strong><span id="val-angle-unit">°</span></div><div class="metric-sub">Minor principal direction: <span id="val-angle-2">—</span></div><span class="metric-symbol slate">θₚ</span></div>
+            </div>
+          </div>
+          <div class="panel selected-panel"><div class="panel-header compact"><h3>Selected plane · θ = <span id="selected-theta">30°</span></h3><span class="panel-step">TRANSFORMED</span></div><div class="selected-grid"><div><span>Normal stress σθ</span><strong id="val-stheta">—</strong><small>MPa</small></div><div><span>Shear stress τθ</span><strong id="val-tautheta">—</strong><small>MPa</small></div><div><span>Perpendicular normal σθ+90°</span><strong id="val-perp">—</strong><small>MPa</small></div></div></div>
+        </div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="panel diagram-panel"><div class="panel-header"><h3>Mohr's stress circle</h3><span class="panel-step">LIVE VISUALIZATION</span></div><div class="diagram-body"><svg id="mohr" viewBox="0 0 560 355" role="img" aria-label="Interactive Mohr circle, normal stress on horizontal axis, positive shear on vertical axis"></svg></div><div class="diagram-foot"><span><i class="legend-dot cyan-bg"></i> Original x face</span><span><i class="legend-dot amber-bg"></i> Rotated x′ face</span><span><i class="legend-dot purple-bg"></i> Principal stresses</span></div></div>
+        <div class="panel diagram-panel"><div class="panel-header"><h3>Rotated stress element</h3><span class="panel-step">θ IN PHYSICAL SPACE</span></div><div class="diagram-body"><svg id="element" viewBox="0 0 480 355" role="img" aria-label="Rotated plane-stress element showing positive normal and shear directions"></svg></div><div class="diagram-foot"><span><i class="legend-dot cyan-bg"></i> Normal stress</span><span><i class="legend-dot amber-bg"></i> Shear stress</span></div></div>
+      </div>
+      <div class="info-strip"><strong>Sign convention</strong><span>σ positive in tension; τ<sub>xy</sub> positive on the +x face toward +y. θ positive counterclockwise. The Mohr plot shows positive shear upward, so a physical CCW rotation θ is clockwise 2θ on the circle. Plane stress; values in MPa.</span></div>
+    </section>
+
+    <section class="workspace" id="rosette-view" aria-labelledby="rosette-heading" hidden>
+      <div class="section-heading"><div><div class="eyebrow subdued">MEASURED STRAINS → STRESS</div><h2 id="rosette-heading">Strain rosette analysis</h2></div><span class="small-pill">Units: με · GPa · MPa</span></div>
+      <div class="workspace-grid">
+        <aside class="panel input-panel">
+          <div class="panel-header"><h3>Rosette configuration</h3><span class="panel-step">02 / CONFIGURE</span></div>
+          <p class="panel-description">Provide three gauge readings and elastic properties. Plane stress and isotropic linear elasticity are assumed.</p>
+          <div class="toggle-group" role="group" aria-label="Rosette arrangement"><button class="toggle selected" type="button" data-rosette="rectangular">Rectangular <small>0° · 45° · 90°</small></button><button class="toggle" type="button" data-rosette="delta">Delta <small>0° · 60° · 120°</small></button></div>
+          <div class="form-fields">
+            <label class="field"><span>Gauge A · ε<sub>A</sub> <em>με</em></span><input id="ea" type="number" value="400" step="any" inputmode="decimal"></label>
+            <label class="field"><span>Gauge B · ε<sub>B</sub> <em>με</em></span><input id="eb" type="number" value="350" step="any" inputmode="decimal"></label>
+            <label class="field"><span>Gauge C · ε<sub>C</sub> <em>με</em></span><input id="ec" type="number" value="100" step="any" inputmode="decimal"></label>
+            <div class="two-fields"><label class="field"><span>Young's modulus E <em>GPa</em></span><input id="E" type="number" value="200" min="0.00001" step="any" inputmode="decimal"></label><label class="field"><span>Poisson's ratio ν</span><input id="nu" type="number" value="0.30" min="-0.999" max="0.499" step="any" inputmode="decimal"></label></div>
+          </div>
+          <p class="field-error" id="rosette-error" role="alert" hidden></p>
+          <button class="use-case" type="button" id="reset-rosette">↺ Reset to reference example</button>
+        </aside>
+        <div class="results-column">
+          <div class="panel results-panel"><div class="panel-header"><h3>Resolved strain components</h3><span class="panel-step"><span class="live-dot"></span> LIVE</span></div><div class="metric-grid">
+            <div class="metric"><span class="metric-label">NORMAL STRAIN X</span><div class="metric-value"><strong id="r-ex">—</strong><span>με</span></div><span class="metric-symbol cyan">εₓ</span></div>
+            <div class="metric"><span class="metric-label">NORMAL STRAIN Y</span><div class="metric-value"><strong id="r-ey">—</strong><span>με</span></div><span class="metric-symbol purple">εᵧ</span></div>
+            <div class="metric"><span class="metric-label">ENGINEERING SHEAR STRAIN</span><div class="metric-value"><strong id="r-gxy">—</strong><span>με</span></div><span class="metric-symbol amber">γₓᵧ</span></div>
+            <div class="metric"><span class="metric-label">PRINCIPAL STRAIN ANGLE</span><div class="metric-value"><strong id="r-angle">—</strong><span id="r-angle-unit">°</span></div><div class="metric-sub">Minor principal direction: <span id="r-angle-2">—</span></div><span class="metric-symbol slate">θₚ</span></div>
+          </div></div>
+          <div class="panel selected-panel"><div class="panel-header compact"><h3>Principal results</h3><span class="panel-step">PLANE STRESS</span></div><div class="selected-grid"><div><span>Maximum principal strain ε₁</span><strong id="r-eps1">—</strong><small>με</small></div><div><span>Minimum principal strain ε₂</span><strong id="r-eps2">—</strong><small>με</small></div><div><span>Principal stress σ₁</span><strong id="r-s1">—</strong><small>MPa</small></div><div><span>Principal stress σ₂</span><strong id="r-s2">—</strong><small>MPa</small></div></div></div>
+        </div>
+      </div>
+      <div class="visual-grid">
+        <div class="panel diagram-panel"><div class="panel-header"><h3>Gauge arrangement</h3><span id="r-type" class="panel-step">RECTANGULAR / 0–45–90°</span></div><div class="diagram-body"><svg id="rosette-diagram" viewBox="0 0 480 355" role="img" aria-label="Strain rosette gauge axes and positive angular orientation"></svg></div><div class="diagram-foot"><span><i class="legend-dot cyan-bg"></i> Gauge A</span><span><i class="legend-dot amber-bg"></i> Gauge B</span><span><i class="legend-dot purple-bg"></i> Gauge C</span></div></div>
+        <div class="panel diagram-panel"><div class="panel-header"><h3>Calculated in-plane stresses</h3><span class="panel-step">HOOKE'S LAW · 2D</span></div><div class="derived-wrap"><div class="derived-row"><span>σ<sub>x</sub> <small>MPa</small></span><strong id="r-sx">—</strong></div><div class="derived-row"><span>σ<sub>y</sub> <small>MPa</small></span><strong id="r-sy">—</strong></div><div class="derived-row"><span>τ<sub>xy</sub> <small>MPa</small></span><strong id="r-txy">—</strong></div><button class="cta-link" type="button" id="send-to-stress">Explore these stresses in Mohr’s circle <span>↗</span></button><p>Measured strains are converted to stress with E and ν for homogeneous, isotropic, linear-elastic material under <strong>plane stress</strong>.</p></div></div>
+      </div>
+      <div class="info-strip"><strong>Gauge directions</strong><span>Gauge A defines +x (0°). Gauge B and C are at 45° / 90° or 60° / 120°, respectively. Shear strain γ<sub>xy</sub> is engineering shear (not tensor shear). Angles positive counterclockwise. Gauge readings in microstrain (με).</span></div>
+    </section>
+
+    <section class="workspace" id="validation-view" aria-labelledby="validation-heading" hidden>
+      <div class="section-heading"><div><div class="eyebrow subdued">REPRODUCIBLE EVIDENCE</div><h2 id="validation-heading">Validation against hand calculations</h2></div><span class="small-pill">4 independent scenarios</span></div>
+      <div class="panel validation-intro"><div><h3>Engineering checks</h3><p>Each scenario compares independently derived expected values with the live calculation engine. The tolerances allow insignificant floating-point rounding errors.</p></div><div class="validation-summary"><span id="test-score">— / —</span><small id="test-status">Running checks</small></div></div>
+      <div id="validation-cases" class="validation-cases"></div>
+      <div class="info-strip"><strong>Further checks</strong><span>Run <code>npm test</code> to perform nine automated tests, including stress transformation invariants, degenerate principal directions, measurement reconstruction, and invalid-input safeguards. Reference scenarios are fully documented in the README.</span></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><div><strong>STRESS<span class="brand-accent">LAB</span></strong><span> · EMT 5203 Practical CAT</span></div><span>Academic demonstration • Client-side calculations • No data collected</span></div></footer>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
