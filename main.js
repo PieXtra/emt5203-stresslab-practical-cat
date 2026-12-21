@@ -99,7 +99,12 @@ function updateStress(){
   $('selected-theta').textContent=fmt(r.theta,1)+'°';
   const slider=$('theta-slider');slider.value=Math.max(-90,Math.min(90,r.theta));
   plotMohr(r);plotElement(r);
- }catch(e){error.textContent=e.message;error.hidden=false;}
+ }catch(e){
+  error.textContent=e.message;error.hidden=false;currentStress=null;
+  for(const id of ['val-s1','val-s2','val-tmax','val-angle','val-angle-2','val-stheta','val-tautheta','val-perp','selected-theta'])$(id).textContent='—';
+  $('val-angle-unit').textContent='';
+  $('mohr').replaceChildren();$('element').replaceChildren();
+ }
 }
 function drawRosette(r){
  let s=`<defs><marker id="rose-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#677e9a"/></marker></defs>`;
@@ -130,7 +135,11 @@ function updateRosette(){
   for(const [id,key] of [['r-ex','ex'],['r-ey','ey'],['r-gxy','gxy'],['r-angle','principalAngle'],['r-eps1','eps1'],['r-eps2','eps2'],['r-s1','s1'],['r-s2','s2'],['r-sx','sx'],['r-sy','sy'],['r-txy','txy']])set(id,r[key]);
   $('r-angle-2').textContent=r.principalAngle===null?'Any angle':fmt(r.principalAngle+90,2)+'°';$('r-angle-unit').textContent=r.principalAngle===null?'':'°';
   drawRosette(r);
- }catch(e){error.textContent=e.message;error.hidden=false;currentRosette=null;}
+ }catch(e){
+  error.textContent=e.message;error.hidden=false;currentRosette=null;
+  for(const id of ['r-ex','r-ey','r-gxy','r-angle','r-angle-2','r-eps1','r-eps2','r-s1','r-s2','r-sx','r-sy','r-txy'])$(id).textContent='—';
+  $('r-angle-unit').textContent='';$('rosette-diagram').replaceChildren();
+ }
 }
 function loadStressPreset(id){const p=presets[id];for(const k of Object.keys(p))$(k).value=p[k];document.querySelectorAll('[data-stress-preset]').forEach(el=>el.classList.toggle('selected',el.dataset.stressPreset===id));updateStress();}
 function setRosetteType(type,reset=true){selectedRosette=type;document.querySelectorAll('[data-rosette]').forEach(el=>el.classList.toggle('selected',el.dataset.rosette===type));if(reset)Object.entries(rosePresets[type]).forEach(([k,v])=>$(k).value=v);updateRosette();}
