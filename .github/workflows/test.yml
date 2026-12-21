@@ -11,4 +11,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm test
+      - name: Check JavaScript syntax
+        run: |
+          node --check analysis.mjs
+          node --check validation.mjs
+          node --check main.js
+      - name: Run engineering tests
+        run: npm test
