@@ -21,9 +21,9 @@
   <main class="shell main-shell">
     <div class="hero">
       <div>
-        <div class="eyebrow"><span class="live-dot"></span> INTERACTIVE ENGINEERING WORKSPACE</div>
-        <h1>Understand stress.<br><span>Visualize strain.</span></h1>
-        <p>Explore 2D stress transformations, Mohr's circle, and strain rosettes with live calculations, clear sign conventions, and reproducible validation.</p>
+        <div class="eyebrow"><span class="live-dot"></span> EMT 5203 · PRACTICAL EXERCISE</div>
+        <h1>Two-dimensional stress.<br><span>Strain rosettes.</span></h1>
+        <p>Calculate stresses on rotated planes, visualize Mohr’s circle, and determine stresses and strains from rectangular or delta strain rosettes.</p>
       </div>
       <div class="hero-emblem" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><span>σ<span class="emblem-sub">xy</span></span></div>
     </div>
@@ -68,7 +68,7 @@
       </div>
 
       <div class="visual-grid">
-        <div class="panel diagram-panel"><div class="panel-header"><h3>Mohr's stress circle</h3><span class="panel-step">LIVE VISUALIZATION</span></div><div class="diagram-body"><svg id="mohr" viewBox="0 0 560 355" role="img" aria-label="Interactive Mohr circle, normal stress on horizontal axis, positive shear on vertical axis"></svg></div><div class="diagram-foot"><span><i class="legend-dot cyan-bg"></i> Original x face</span><span><i class="legend-dot amber-bg"></i> Rotated x′ face</span><span><i class="legend-dot purple-bg"></i> Principal stresses</span></div></div>
+        <div class="panel diagram-panel"><div class="panel-header"><h3>Mohr's stress circle</h3><span class="panel-step">STRESS TRANSFORMATION</span></div><div class="diagram-body"><svg id="mohr" viewBox="0 0 560 355" role="img" aria-label="Interactive Mohr circle, normal stress on horizontal axis, positive shear on vertical axis"></svg></div><div class="diagram-foot"><span><i class="legend-dot cyan-bg"></i> Original x face</span><span><i class="legend-dot amber-bg"></i> Rotated x′ face</span><span><i class="legend-dot purple-bg"></i> Principal stresses</span></div></div>
         <div class="panel diagram-panel"><div class="panel-header"><h3>Rotated stress element</h3><span class="panel-step">θ IN PHYSICAL SPACE</span></div><div class="diagram-body"><svg id="element" viewBox="0 0 480 355" role="img" aria-label="Rotated plane-stress element showing positive normal and shear directions"></svg></div><div class="diagram-foot"><span><i class="legend-dot cyan-bg"></i> Normal stress</span><span><i class="legend-dot amber-bg"></i> Shear stress</span></div></div>
       </div>
       <div class="info-strip"><strong>Sign convention</strong><span>σ positive in tension; τ<sub>xy</sub> positive on the +x face toward +y. θ positive counterclockwise. The Mohr plot shows positive shear upward, so a physical CCW rotation θ is clockwise 2θ on the circle. Plane stress; values in MPa.</span></div>
@@ -108,13 +108,13 @@
     </section>
 
     <section class="workspace" id="validation-view" aria-labelledby="validation-heading" hidden>
-      <div class="section-heading"><div><div class="eyebrow subdued">REPRODUCIBLE EVIDENCE</div><h2 id="validation-heading">Validation against hand calculations</h2></div><span class="small-pill">4 independent scenarios</span></div>
-      <div class="panel validation-intro"><div><h3>Engineering checks</h3><p>Each scenario compares independently derived expected values with the live calculation engine. The tolerances allow insignificant floating-point rounding errors.</p></div><div class="validation-summary"><span id="test-score">— / —</span><small id="test-status">Running checks</small></div></div>
+      <div class="section-heading"><div><div class="eyebrow subdued">REFERENCE CALCULATIONS</div><h2 id="validation-heading">Validation against hand calculations</h2></div><span class="small-pill">4 independent scenarios</span></div>
+      <div class="panel validation-intro"><div><h3>Validation results</h3><p>Each scenario compares independently derived expected values with the live calculation engine. The tolerances allow insignificant floating-point rounding errors.</p></div><div class="validation-summary"><span id="test-score">— / —</span><small id="test-status">Running checks</small></div></div>
       <div id="validation-cases" class="validation-cases"></div>
-      <div class="info-strip"><strong>Further checks</strong><span>Run <code>npm test</code> to perform nine automated tests, including stress transformation invariants, degenerate principal directions, measurement reconstruction, and invalid-input safeguards. Reference scenarios are fully documented in the README.</span></div>
+      <div class="info-strip"><strong>Automated tests</strong><span>Run <code>npm test</code> to perform nine automated tests, including stress transformation invariants, degenerate principal directions, measurement reconstruction, and invalid-input safeguards. Reference scenarios are fully documented in the README.</span></div>
     </section>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><div><strong>STRESS<span class="brand-accent">LAB</span></strong><span> · EMT 5203 Practical CAT</span></div><span>Academic demonstration • Client-side calculations • No data collected</span></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><div><strong>STRESS<span class="brand-accent">LAB</span></strong><span> · EMT 5203 Practical CAT</span></div><span>EMT 5203 • Client-side calculations • No data collected</span></div></footer>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
